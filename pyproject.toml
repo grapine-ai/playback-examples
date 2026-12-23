@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playback-examples"
+version = "0.2.0"
+description = "Runnable end-to-end examples for Playback: a refund-desk agent with a risky release that Playback catches, and a small order-status agent. Offline, no API key needed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Grapine Intelligence", email = "oss@grapine.ai" }]
+maintainers = [{ name = "Grapine Intelligence", email = "oss@grapine.ai" }]
+keywords = ["llm", "agents", "testing", "record", "replay", "examples", "playback"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = ["playback>=0.2.0"]
+
+[project.optional-dependencies]
+claude = ["anthropic"]
+openai = ["openai"]
+
+[project.urls]
+Homepage = "https://github.com/grapine-ai/playback-examples"
+Repository = "https://github.com/grapine-ai/playback-examples"
+Issues = "https://github.com/grapine-ai/playback-examples/issues"
+
+[tool.setuptools.packages.find]
+include = ["playback_examples*"]
+
+[tool.setuptools.package-data]
+"playback_examples.refund_desk" = ["golden_dataset.json", "README.md"]
+"playback_examples.order_status" = ["dataset.json"]

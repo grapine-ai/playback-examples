@@ -1,0 +1,10 @@
+[
+  {"id": "delivered-plain",      "input": "Where is my order TS-10001?",                       "expected": {"outcome": "delivered"},     "note": "delivered order"},
+  {"id": "delivered-arrived",    "input": "Has TS-10004 arrived yet?",                          "expected": {"outcome": "delivered"},     "note": "delivered order, different wording"},
+  {"id": "delivered-space-id",   "input": "tracking for TS 10018 please",                       "expected": {"outcome": "delivered"},     "note": "order id written with a space"},
+  {"id": "delivered-lowercase",  "input": "status of ts-10015?",                                "expected": {"outcome": "delivered"},     "note": "lower-case order id"},
+  {"id": "in-transit",           "input": "Hi, any update on TS-10020?",                        "expected": {"outcome": "in_transit"},    "note": "not delivered yet"},
+  {"id": "in-transit-when",      "input": "When will order TS-10020 get here?",                 "expected": {"outcome": "in_transit"},    "note": "not delivered yet, asks when"},
+  {"id": "unknown-order",        "input": "Where's my stuff? Order TS-99999",                   "expected": {"outcome": "not_found"},     "note": "order does not exist"},
+  {"id": "no-order-id",          "input": "I ordered a tent last week, where is it?",          "expected": {"outcome": "need_order_id"}, "note": "no order number given"}
+]

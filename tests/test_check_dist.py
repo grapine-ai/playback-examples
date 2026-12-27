@@ -21,7 +21,7 @@ OLD_DIST_SEGMENT = "agent" + "-" + "playback"
 def _metadata(
     *,
     name: str = "playback-examples",
-    version: str = "0.2.0",
+    version: str = "0.2.1",
     license_expression: str | None = "Apache-2.0",
     requires_python: str | None = ">=3.10",
     requires_dist: tuple[str, ...] = ("playback>=0.2.0",),
@@ -49,8 +49,8 @@ def _wheel(
     include_metadata: bool = True,
 ) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
-    wheel_path = directory / "playback_examples-0.2.0-py3-none-any.whl"
-    dist_info = "playback_examples-0.2.0.dist-info"
+    wheel_path = directory / "playback_examples-0.2.1-py3-none-any.whl"
+    dist_info = "playback_examples-0.2.1.dist-info"
     with zipfile.ZipFile(wheel_path, "w") as archive:
         if include_pkg_init:
             archive.writestr("playback_examples/__init__.py", b"")
@@ -78,11 +78,11 @@ def _sdist(
     second_root: bool = False,
 ) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
-    sdist_path = directory / "playback-examples-0.2.0.tar.gz"
-    root = "playback-examples-0.2.0"
+    sdist_path = directory / "playback-examples-0.2.1.tar.gz"
+    root = "playback-examples-0.2.1"
     entries: dict[str, bytes] = {
         f"{root}/pyproject.toml": (
-            b'[project]\nname = "playback-examples"\nversion = "0.2.0"\n'
+            b'[project]\nname = "playback-examples"\nversion = "0.2.1"\n'
         ),
         f"{root}/playback_examples/__init__.py": b"",
     }
